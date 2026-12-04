@@ -6,9 +6,9 @@
 > **JEL Classification:** `B10, D83, D91, E40, E41, E42, E51, E52, E58, F31, F33, G21, G28, Z13`
 > **Keywords:** Money; Monetary Ontology; Search Theory; Endogenous Credit Creation; Velocity of Money; Cantillon Effect; Dominant Currency Paradigm; Central Bank Digital Currency (CBDC); Stablecoins; Fast Payment Systems; Mental Accounting; Money Illusion; Neuroeconomics
 
-[![DOI](https://img.shields.io/badge/DOI%20ResearchGate-10.13140/RG.2.2.35416.66564-blue)](https://doi.org/10.13140/RG.2.2.35416.66564)  
-[![Zenodo](https://img.shields.io/badge/Zenodo-blue)](https://zenodo.org/records/19544116)  
-[![Academia.edu](https://img.shields.io/badge/Academia.edu-blue)](https://www.academia.edu/165640547/Comprehensive_Analysis_of_Atmospheric_Pollution_Integrating_Fundamental_Chemistry_Epidemiological_Metrics_Sociological_Paradigms_and_Policy_Frameworks) 
+[![DOI](https://img.shields.io/badge/DOI%20ResearchGate-10.13140/RG.2.2.23870.73286-blue)](https://doi.org/10.13140/RG.2.2.23870.73286)  
+[![Zenodo](https://img.shields.io/badge/Zenodo-blue)](https://zenodo.org/records/24841831)  
+[![Academia.edu](https://img.shields.io/badge/Academia.edu-blue)](https://www.academia.edu/182854951/Money_An_Interdisciplinary_Synthesis_of_Ontological_Microfoundations_Endogenous_Credit_Creation_International_Currency_Hegemony_Digital_Tokenization_and_Neuro_Cognitive_Valuation) 
 
 ---
 
