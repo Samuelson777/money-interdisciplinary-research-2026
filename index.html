@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money: An Interdisciplinary Synthesis (2026) — Interactive Research Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .serif-heading {
+      font-family: 'Georgia', 'Cambria', 'Times New Roman', serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+      overflow: hidden;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 330px;
+      }
+    }
+    .nav-pill-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+    }
+    .tab-btn-active {
+      background-color: #1E3A5F;
+      color: #FFFFFF;
+      border-color: #1E3A5F;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900 overflow-x-hidden">
+<!-- Chosen Palette: Warm Editorial Alabaster (#FAF8F5), Crisp Card White (#FFFFFF), Monetary Navy (#1E3A5F), Sage Teal (#0F766E), and Muted Ochre (#B45309) -->
+<!-- Application Structure Plan: Designed as a five-pillar thematic synthesis explorer rather than a linear academic scroll. A sticky navigation bar links five core analytical domains: (1) Ontological Microfoundations & Endogenous Credit Mechanics, (2) 2019–2026 Macroeconomic Cycle, Balance Sheet QT & Cantillon Channels, (3) International Currency Hegemony & Dominant Currency Paradigm, (4) Digital Tokenization, BIS Triple Test, Fast Payment Systems & Financial Inclusion, and (5) Sociological, Behavioral & Neuro-Cognitive Valuation. Each pillar opens with a contextual framing paragraph and pairs interactive simulations/filters with bounded Chart.js canvas visualizations to enable active synthesis of theory and 2025–2026 empirical datasets. -->
+<!-- Visualization & Content Choices:
+  1. Ontology Taxonomy & Endogenous Bank Balance Sheet Simulator -> Goal: Organize & Compare -> Interactive HTML/Tailwind Matrix + Dynamic Balance Sheet Ledger -> Clicking traditions or simulating a commercial loan updates balance-sheet expansions in real time -> Vanilla JS/HTML (NO SVG/Mermaid).
+  2. US M2, Velocity (M2V), CPI & Fed Funds Cycle (2019–2026) -> Goal: Change & Relationships -> Dual-axis Line/Bar Chart + Interactive Year Inspector -> Users toggle macro series overlays and click years to inspect regime metrics -> Chart.js Canvas.
+  3. Big Four Central Bank Balance Sheets (% GDP) -> Goal: Compare -> Grouped Bar Chart with Metric Toggle -> Compares Pre-2008, QE Peak, and Q2 2026 ratios plus QT pace -> Chart.js Canvas.
+  4. Reserve Erosion vs. Transactional Hegemony & DCP Shock Simulator -> Goal: Compare & Relationships -> Interactive Bar/Line Chart (COFER 1995–2026 vs. FX/SWIFT/Trade Finance) + USD Appreciation Slider -> Quantifies Gopinath et al. (2020) pass-through and RoW trade contraction -> Chart.js Canvas + Vanilla JS.
+  5. BIS Triple Test Matrix & Digital Payment Scale (Stablecoins, UPI/Pix, Global Findex 2025) -> Goal: Inform & Compare -> Interactive Architecture Diagnostic Cards + Multi-Dataset Bar Chart -> Contrasts raw vs. real stablecoin payments, UPI vs. Pix volume/value, and 2011–2024 inclusion gains -> Chart.js Canvas + Vanilla JS.
+  6. Hedonic Editing, Money Illusion & Neuro-Valuation Lab -> Goal: Inform & Engage -> Prospect-Theoretic Calculator (Thaler 1985), Nominal vs. Real Framing Experiment (Shafir et al. 1997), and NAcc Reward Cue Visualizer (Knutson et al. 2001) -> Vanilla JS + Chart.js Canvas.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#1E3A5F] text-amber-300 font-bold text-sm">◈</span>
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-800 block leading-none">Interdisciplinary Research Synthesis</span>
+              <span class="serif-heading font-bold text-slate-900 text-base sm:text-lg">The Nature & Evolution of Money</span>
+            </div>
+          </div>
+          <span class="md:hidden text-xs font-medium px-2 py-1 rounded bg-stone-200 text-slate-700">Nov 2026</span>
+        </div>
+        <nav id="topNav" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 text-xs sm:text-sm font-medium">
+          <a href="#ontology" data-nav="ontology" class="nav-link nav-pill-active px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">1. Ontology & Banking</a>
+          <a href="#macro" data-nav="macro" class="nav-link text-slate-700 hover:bg-stone-200/70 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">2. 2019–26 Macro & QT</a>
+          <a href="#hegemony" data-nav="hegemony" class="nav-link text-slate-700 hover:bg-stone-200/70 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">3. Dollar Hegemony</a>
+          <a href="#digital" data-nav="digital" class="nav-link text-slate-700 hover:bg-stone-200/70 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">4. Digital & Inclusion</a>
+          <a href="#behavioral" data-nav="behavioral" class="nav-link text-slate-700 hover:bg-stone-200/70 px-3 py-1.5 rounded-full whitespace-nowrap transition-colors">5. Mind & Brain</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+
+    <section class="bg-white rounded-2xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 mb-3">
+        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-[#1E3A5F] font-semibold">Author: SAMUELSON G</span>
+        <span class="px-2.5 py-1 rounded-md bg-stone-100">Published: November 15, 2026</span>
+        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200">JEL: E40 · E51 · F31 · G21 · D91 · Z13</span>
+      </div>
+      <h1 class="serif-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight mb-4">
+        Money: An Interdisciplinary Synthesis of Ontological Microfoundations, Endogenous Credit Creation, International Currency Hegemony, Digital Tokenization, and Neuro-Cognitive Valuation
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base leading-relaxed max-w-4xl mb-6">
+        This interactive synthesis integrates seven disciplines—monetary theory, commercial banking mechanics, open-economy macroeconomics, cryptographic payment infrastructures, economic sociology, behavioral decision theory, and cognitive neuroscience—to explain how money originates, expands, circulates globally, digitizes, and shapes human valuation. Explore the empirical evidence spanning 1995 through late 2026 using the interactive modules below.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">US Broad Money (Sep 2026)</div>
+          <div class="text-2xl font-bold text-[#1E3A5F] mt-1">$23,413.9B</div>
+          <div class="text-xs text-slate-600 mt-1">Record nominal M2 (+5.71% YoY); M2V recovered to <span class="font-semibold text-teal-800">1.417</span></div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">USD Share of Global FX</div>
+          <div class="text-2xl font-bold text-[#1E3A5F] mt-1">89.2%</div>
+          <div class="text-xs text-slate-600 mt-1">Of $9.6T daily OTC FX turnover (vs. <span class="font-semibold text-amber-800">56.70%</span> of $13.2T reserves)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Fast Payment Velocity</div>
+          <div class="text-2xl font-bold text-[#0F766E] mt-1">228.3B Txns</div>
+          <div class="text-xs text-slate-600 mt-1">India UPI in 2025 ($3.4T); Brazil Pix reached <span class="font-semibold">79.7B</span> txns ($6.3T)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Global Financial Inclusion</div>
+          <div class="text-2xl font-bold text-[#B45309] mt-1">79% Adults</div>
+          <div class="text-xs text-slate-600 mt-1">Formal account ownership (up from 51% in 2011; 40% saving in LMIEs)</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ontology" class="scroll-mt-20 space-y-6">
+      <div class="border-l-4 border-[#1E3A5F] pl-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1E3A5F]">Pillar I · Foundations & Institutional Mechanics</span>
+        <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Ontological Microfoundations & Endogenous Credit Creation</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">
+          Understanding money begins with resolving two foundational questions: why a single asset monopolizes purchasing power across decentralized markets, and how commercial banks actually create spendable deposits. This section synthesizes the theoretical schism between Metallist spontaneous-order models and Chartalist credit-clearing frameworks (Table 1 of the report), paired with an interactive balance-sheet laboratory demonstrating Richard Werner's (2014) and the Bank of England's (2014) empirical proof of endogenous money creation alongside September 2026 US monetary aggregates.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="font-bold text-slate-900 text-lg">Comparative Taxonomy of Monetary Ontologies</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">Select Tradition</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              Click any theoretical tradition below to inspect how economists, historians, and sociologists explain the origin, primary function, source of valuation, and analytical limitations of money.
+            </p>
+            <div id="ontologyTabs" class="flex flex-wrap gap-2 mb-5"></div>
+            <div id="ontologyDetail" class="rounded-xl bg-[#FAF8F5] border border-stone-200 p-5 space-y-3"></div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            Key Quantitative Finding (Lagos & Wright, 2005): Calibrating a unified divisible-money search model shows that reducing inflation from 10% to 0% yields a welfare gain worth <strong class="text-slate-800">3% to 5% of total consumption</strong>.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">Endogenous Credit Creation Lab</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-medium">Werner (2014) / BoE</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              Compare textbook banking myths against empirical balance-sheet accounting. Trigger a new commercial loan to observe how broad money is created <em>ex nihilo</em>.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <button data-bank-theory="credit" class="bank-theory-btn tab-btn-active text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 transition">3. Credit Creation (Empirical)</button>
+              <button data-bank-theory="multiplier" class="bank-theory-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">2. Fractional Multiplier</button>
+              <button data-bank-theory="intermediation" class="bank-theory-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">1. Intermediation</button>
+            </div>
+            <div id="bankTheoryExplanation" class="text-xs text-slate-700 bg-amber-50/70 border border-amber-200/80 rounded-lg p-3 mb-4 leading-relaxed"></div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Commercial Bank Assets</div>
+                <div class="mt-2 space-y-1 text-xs">
+                  <div class="flex justify-between"><span>Central Bank Reserves:</span><span id="simReserves" class="font-mono font-semibold">$100M</span></div>
+                  <div class="flex justify-between text-[#1E3A5F] font-semibold"><span>Customer Loans:</span><span id="simLoans" class="font-mono">$400M</span></div>
+                  <div class="pt-1 border-t border-slate-200 flex justify-between font-bold"><span>Total Assets:</span><span id="simTotalAssets" class="font-mono">$500M</span></div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Bank Liabilities (Broad Money)</div>
+                <div class="mt-2 space-y-1 text-xs">
+                  <div class="flex justify-between text-[#0F766E] font-semibold"><span>Demand Deposits:</span><span id="simDeposits" class="font-mono">$450M</span></div>
+                  <div class="flex justify-between"><span>Bank Equity Capital:</span><span class="font-mono font-semibold">$50M</span></div>
+                  <div class="pt-1 border-t border-slate-200 flex justify-between font-bold"><span>Total Liabilities:</span><span id="simTotalLiab" class="font-mono">$500M</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="issueLoanBtn" class="flex-1 bg-[#1E3A5F] hover:bg-slate-800 text-white text-xs font-semibold py-2 px-3 rounded-lg transition cursor-pointer">
+                + Originate $100M Bank Loan
+              </button>
+              <button id="resetLoanBtn" class="bg-stone-200 hover:bg-stone-300 text-slate-800 text-xs font-semibold py-2 px-3 rounded-lg transition cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <span class="font-semibold text-slate-800">US Monetary Stack (Sep 2026):</span> Base Money = $5,449.8B ($2,483.0B currency + $2,966.8B reserves) vs. M1 = $20,061.2B & M2 = $23,413.9B (post-May 2020 savings reclassification).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="macro" class="scroll-mt-20 space-y-6">
+      <div class="border-l-4 border-[#0F766E] pl-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Pillar II · Empirical Macroeconomics & Policy Normalization</span>
+        <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">The 2019–2026 Monetary Cycle, Balance Sheet QT & Distributional Non-Neutrality</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">
+          From 2020 through 2026, the US economy experienced an unprecedented monetary experiment: a 41% pandemic expansion in M2 (+26.8% peak YoY in Feb 2021) initially absorbed by a plunge in M2 velocity to 1.126 (Q2 2020), followed by a 9.1% CPI inflation peak (June 2022), a historic 15-month M2 contraction (−4.6% trough in April 2023), a 23.2% five-year velocity rebound to 1.417, and nominal M2 stabilization at $23,413.9B in September 2026 alongside a 3.75%–4.00% Federal Funds range. Explore the empirical cycle, Big Four central bank balance-sheet reductions, and Cantillon wealth-inequality channels below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">US Monetary Cycle Explorer (2019–2026)</h3>
+                <p class="text-xs text-slate-500">Toggle macro indicators and select a year to inspect policy regimes (FRED `M2SL`, `M2V`, `CPIAUCSL`).</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-macro-view="stock_velocity" class="macro-view-btn tab-btn-active text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 transition">M2 ($B) & Velocity</button>
+                <button data-macro-view="growth_cpi" class="macro-view-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">M2 YoY % vs. CPI %</button>
+                <button data-macro-view="rates_velocity" class="macro-view-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">Fed Funds % & CPI</button>
+              </div>
+            </div>
+
+            <div class="chart-container my-3">
+              <canvas id="macroCycleChart"></canvas>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-stone-200">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Inspect Year Snapshot:</span>
+              <div id="macroYearPills" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div id="macroYearCard" class="p-3.5 rounded-xl bg-[#FAF8F5] border border-stone-200 text-xs text-slate-700"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">Big Four Central Bank Balance Sheets</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">% of Nominal GDP</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+              Comparing Pre-Lehman (2008), QE Peaks (2020–2022), and Q2 2026 ratios across the Fed, BoE, ECB, and BoJ.
+            </p>
+            <div class="chart-container my-2">
+              <canvas id="cbBalanceChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+            <div class="font-semibold text-slate-900">QT Pace & Denominator Effect Insights:</div>
+            <p>• <strong class="text-[#1E3A5F]">Federal Reserve:</strong> Fell from 35.5% ($8,937B) to <strong>20.7% of GDP</strong> ($6,743B Sep 2026). Slowest ratio reduction (−2.5 pp/yr), heavily aided by +24.6% nominal US GDP growth (without which end-2025 assets would equal 26.0% of GDP).</p>
+            <p>• <strong class="text-[#0F766E]">Bank of Japan:</strong> Fastest annual compression (−8.1 pp/yr), falling from 127.1% peak to <strong>92.8% of GDP</strong> in Q2 2026; ECB fell to <strong>38.2%</strong> (−6.7 pp/yr) and BoE to <strong>28.7%</strong> (−5.8 pp/yr).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">The Cantillon Effect & Distributional Non-Neutrality of Money</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Select an empirical transmission channel to examine how monetary expansion redistributes wealth and income across household cohorts.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 font-medium self-start">Cantillon (1755) · Domanski et al. (2016)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="cantillonCards"></div>
+      </div>
+    </section>
+
+    <section id="hegemony" class="scroll-mt-20 space-y-6">
+      <div class="border-l-4 border-[#B45309] pl-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#B45309]">Pillar III · Open-Economy Macroeconomics & Global Liquidity</span>
+        <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">International Currency Hegemony & The Dominant Currency Paradigm</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">
+          Synthesizing IMF COFER data through Q2 2026 ($13.2 trillion total reserves), the BIS 14th Triennial FX Survey (April 2025, $9.6 trillion daily turnover), and the SWIFT Global Currency Tracker (August 2026) reveals a striking structural divergence: while central banks have gradually diversified official reserves away from the US dollar (from 71.1% in 2000 to 56.70% in Q2 2026, favoring non-traditional currencies and physical gold), dollar dominance has intensified across active global trade invoicing, FX liquidity, trade finance, and digital stablecoins under Gopinath et al.'s (2020) Dominant Currency Paradigm (DCP).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">Reserve Erosion vs. Transactional Dominance</h3>
+                <p class="text-xs text-slate-500">Switch between 2025–2026 cross-market USD shares and 1995–Q2 2026 IMF COFER reserve composition.</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button data-fx-view="functional" class="fx-view-btn tab-btn-active text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 transition">2025–26 USD Market Shares</button>
+                <button data-fx-view="cofer" class="fx-view-btn text-xs font-semibold px-3 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">COFER Reserves (1995–2026)</button>
+              </div>
+            </div>
+            <div class="chart-container my-3">
+              <canvas id="hegemonyChart"></canvas>
+            </div>
+          </div>
+          <div id="hegemonyFootnote" class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600 leading-relaxed">
+            <strong>Structural Paradox:</strong> Despite declining to <strong>56.70%</strong> of official FX reserves (with "Other" currencies reaching 6.06% and gold surpassing the Euro as the #2 reserve asset), the USD stands on one side of <strong>89.2%</strong> of daily OTC FX trades ($9.6T/day), <strong>80.68%</strong> of SWIFT trade finance (vs. CNY 9.14%, EUR 4.79%), and <strong>99.5%</strong> of stablecoins.
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">Dominant Currency Paradigm Simulator</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-medium">Gopinath et al. (2020)</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">
+              Simulate a broad US Dollar appreciation shock to observe how dollar invoicing and global value chain (GVC) input-output linkages transmit contractionary trade spillovers across the rest of the world.
+            </p>
+
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 mb-4">
+              <div class="flex justify-between items-center mb-2">
+                <label for="usdShockSlider" class="text-xs font-bold uppercase tracking-wider text-slate-700">Broad USD Appreciation Shock:</label>
+                <span id="usdShockVal" class="text-lg font-bold text-[#1E3A5F]">+5.0%</span>
+              </div>
+              <input id="usdShockSlider" type="range" min="1" max="15" step="0.5" value="5" class="w-full accent-[#1E3A5F] cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>+1.0% Mild</span>
+                <span>+7.5% Moderate</span>
+                <span>+15.0% Acute Stress</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+                <div class="text-[11px] font-bold uppercase text-rose-900">1-Yr RoW Trade Volume</div>
+                <div id="dcpTradeDrop" class="text-xl font-bold text-rose-800 mt-1">−3.00%</div>
+                <div class="text-[11px] text-rose-700 mt-0.5">−0.6% per 1% USD rise (1.5–1.8× GVC amplification)</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold uppercase text-slate-700">Import Price Pass-Through</div>
+                <div id="dcpPassThrough" class="text-xl font-bold text-[#1E3A5F] mt-1">+3.90%</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">USD coeff <strong>0.78</strong> vs. bilateral coeff <strong>0.16</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-stone-200 text-xs text-slate-600 leading-relaxed">
+            <strong>Why Bilateral Depreciation Fails to Boost Exports:</strong> Under Producer Currency Pricing (PCP), a 10% bilateral depreciation predicts +7.6% import pass-through. Controlling for the USD drops bilateral pass-through from <strong>0.76 to 0.16</strong>, muting short-run export expansion in periphery economies and justifying the IMF's <em>Integrated Policy Framework</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="digital" class="scroll-mt-20 space-y-6">
+      <div class="border-l-4 border-[#1E3A5F] pl-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1E3A5F]">Pillar IV · Next-Generation Payment Infrastructures & Inclusion</span>
+        <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Digital Tokenization, BIS Triple Test, Fast Payment Systems & Global Findex 2025</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">
+          Digital networks unbundle monetary functions and create borderless Digital Currency Areas (Brunnermeier et al., 2019). Evaluating competing architectures against the Bank for International Settlements (BIS, 2025, 2026) triple test of <em>Singleness</em>, <em>Elasticity</em>, and <em>Integrity</em> reveals why private stablecoins have been statutorily bounded as non-interest-bearing 1:1 payment tokens under the US GENIUS Act (2025) and EU MiCA (2026), while sovereign Fast Payment Systems (India's UPI and Brazil's Pix) and wholesale unified ledgers (Project Agora, mBridge) drive real-economy scale and lift global adult account ownership to 79%.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-stone-200 p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">The BIS Triple Test & Digital Monetary Architecture Matrix</h3>
+            <p class="text-xs sm:text-sm text-slate-600">Select an architecture to evaluate its performance across Singleness (1:1 par settlement), Credit Elasticity, Integrity, and 2025–2026 operational scale.</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-[#1E3A5F] font-semibold self-start">BIS Annual Reports 2025 & 2026</span>
+        </div>
+        <div id="bisArchTabs" class="flex flex-wrap gap-2 mb-4"></div>
+        <div id="bisArchPanel" class="rounded-xl bg-[#FAF8F5] border border-stone-200 p-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="font-bold text-slate-900 text-lg">Empirical Digital Payment & Inclusion Benchmarks</h3>
+                <p class="text-xs text-slate-500">Toggle between Stablecoin Volume Reality Check, UPI vs. Pix (2025), and Global Findex 2025 trajectory.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button data-dig-view="stablecoins" class="dig-view-btn tab-btn-active text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 transition">Stablecoin Filter</button>
+                <button data-dig-view="fps" class="dig-view-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">UPI vs. Pix (2025)</button>
+                <button data-dig-view="findex" class="dig-view-btn text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-stone-300 text-slate-700 hover:bg-stone-100 transition">Global Findex 2025</button>
+              </div>
+            </div>
+            <div class="chart-container my-3">
+              <canvas id="digitalScaleChart"></canvas>
+            </div>
+          </div>
+          <div id="digitalChartContext" class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600 leading-relaxed"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg mb-2">2025–2026 Regulatory & Inclusion Synthesis</h3>
+            <div class="space-y-3 text-xs text-slate-700">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="font-bold text-[#1E3A5F] mb-1">Statutory Stablecoin Convergence (GENIUS Act & MiCA)</div>
+                <p>Across the US <strong>GENIUS Act</strong> (signed Jul 18, 2025; OCC final rule effective Jan 18, 2027) and EU <strong>MiCA</strong> (transition ended Jul 1, 2026), regulation enforces 1:1 liquid reserves, par redemption, and a <strong>strict ban on paying interest/yield</strong> to holders so stablecoins cannot act as unregulated deposit substitutes. Market cap peaked at $322.4B (May 2026), standing at $308.0B (Aug 2026; 99.5% USD: USDT ~59.1%, USDC ~24%).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200">
+                <div class="font-bold text-[#0F766E] mb-1">Fast Payment Systems & The Prudential-Response Problem</div>
+                <p>World Bank analysis (Bossone & Banka, July 2026) shows FPS boosts money velocity via instant liquidity acceleration and credit access via verifiable cash-flow data—unless regulators impose excessive bank liquidity buffers against 24/7 digital run risk. In Oct 2026, India's UPI processed <strong>25.47B monthly transactions</strong> across 758 banks, while Brazil's Pix reached 82% population penetration with 52% of settlement value in corporate B2B.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                <div class="font-bold text-[#B45309] mb-1">The Remaining 1.3 Billion Unbanked (Global Findex 2025)</div>
+                <p>While formal saving in developing economies jumped +16 pp since 2021 to <strong>40%</strong>, 1.3B adults remain unbanked (55% women; 650M in 8 countries). Crucially, <strong>~900M unbanked adults own a mobile phone</strong> (530M a smartphone), creating a direct digital inclusion bridge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="behavioral" class="scroll-mt-20 space-y-6">
+      <div class="border-l-4 border-[#0F766E] pl-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F766E]">Pillar V · Sociology, Behavioral Decision Theory & Neuroscience</span>
+        <h2 class="serif-heading text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Non-Fungibility, Mental Accounting, Money Illusion & Neuro-Valuation</h2>
+        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-4xl leading-relaxed">
+          Neoclassical models treat money as a perfectly fungible, emotionally neutral veil. Yet empirical research across economic sociology (Zelizer, 1989), behavioral economics (Thaler, 1985, 1999; Prelec & Loewenstein, 1998; Shafir, Diamond, & Tversky, 1997), and event-related fMRI neuroeconomics (Knutson et al., 2001) demonstrates that human agents morally earmark "special monies," edit gains and losses asymmetrically, anchor on nominal face values, and recruit subcortical dopaminergic reward circuitry when anticipating monetary gains.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">Thaler's Hedonic Editing Simulator</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium">Thaler (1985, 1999)</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">
+              Under Prospect Theory's S-shaped value function (concave for gains, convex and 2.25× steeper for losses), test whether consumers prefer <strong>Segregation</strong> $v(x)+v(y)$ or <strong>Integration</strong> $v(x+y)$ across four mental accounting scenarios.
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 mb-4" id="hedonicScenarioBtns"></div>
+
+            <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 space-y-3 mb-4">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-700">Outcome Component X ($):</span>
+                <span id="hedonicXDisplay" class="font-mono font-bold text-[#1E3A5F]">+$5,000</span>
+              </div>
+              <input id="hedonicXSlider" type="range" min="100" max="10000" step="100" value="5000" class="w-full accent-[#1E3A5F] cursor-pointer" />
+
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-700">Outcome Component Y ($):</span>
+                <span id="hedonicYDisplay" class="font-mono font-bold text-[#0F766E]">+$1,000</span>
+              </div>
+              <input id="hedonicYSlider" type="range" min="50" max="10000" step="50" value="1000" class="w-full accent-[#0F766E] cursor-pointer" />
+            </div>
+
+            <div id="hedonicResultBox" class="p-4 rounded-xl border text-xs space-y-2"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-stone-100 text-xs text-slate-500">
+            <strong>Payment Decoupling (Prelec & Loewenstein, 1998):</strong> Credit cards and BNPL platforms separate the immediate hedonic pleasure of consumption from the delayed pain of paying, systematically increasing willingness to pay.
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white rounded-2xl border border-stone-200 p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="font-bold text-slate-900 text-lg">Money Illusion & Neuro-Valuation Lab</h3>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200 font-medium">Shafir et al. · Knutson et al.</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-3">
+              Explore Shafir, Diamond, & Tversky's (1997) nominal anchoring experiments alongside Knutson et al.'s (2001) fMRI Nucleus Accumbens (NAcc) reward anticipation curve.
+            </p>
+
+            <div class="bg-[#FAF8F5] rounded-xl border border-stone-200 p-4 mb-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">1. Money Illusion Scenario Tester</span>
+                <div class="flex gap-1">
+                  <button data-illusion="raise" class="illusion-btn tab-btn-active text-[11px] font-semibold px-2.5 py-1 rounded border border-stone-300">Salary Raise</button>
+                  <button data-illusion="house" class="illusion-btn text-[11px] font-semibold px-2.5 py-1 rounded border border-stone-300 text-slate-700">House Sale</button>
+                </div>
+              </div>
+              <div id="illusionContent" class="text-xs text-slate-700 space-y-2"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">2. Ventral Striatal NAcc Activation (Knutson et al., 2001)</span>
+                <span class="text-[11px] text-slate-500">fMRI BOLD Signal Change (%)</span>
+              </div>
+              <div class="chart-container" style="height: 195px; max-height: 220px;">
+                <canvas id="neuroChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-stone-100 text-xs text-slate-600">
+            <strong>Sociological "Special Monies" (Zelizer, 1989):</strong> Households and institutions reject absolute fungibility by morally earmarking domestic allowances, remittances, charitable funds, and labeled transfers according to social origin and legitimate use.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-stone-200 mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <div class="font-semibold text-slate-800">Interdisciplinary Monetary Synthesis Explorer · Based on SAMUELSON G (November 15, 2026)</div>
+        <div class="mt-1">Empirical Sources: Federal Reserve H.6 / FRED (`M2SL`, `M2V`, `CPIAUCSL`, `WALCL`), IMF COFER (Q2 2026), BIS 14th Triennial Survey & Annual Reports (2025–2026), SWIFT Global Currency Tracker (Aug 2026), World Bank Global Findex 2025, NPCI UPI & Brazil Pix.</div>
+      </div>
+      <div class="text-slate-600 font-medium shrink-0">
+        No Conflicts of Interest · Public Data Synthesis
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function wrapLabel(label) {
+      if (typeof label !== 'string' || label.length <= 16) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let currentLine = '';
+      words.forEach(word => {
+        if ((currentLine + ' ' + word).trim().length <= 16) {
+          currentLine = (currentLine + ' ' + word).trim();
+        } else {
+          if (currentLine) lines.push(currentLine);
+          currentLine = word;
+        }
+      });
+      if (currentLine) lines.push(currentLine);
+      return lines;
+    }
+
+    const commonTooltipOptions = {
+      backgroundColor: '#1E293B',
+      titleColor: '#F8FAFC',
+      bodyColor: '#E2E8F0',
+      borderColor: '#475569',
+      borderWidth: 1,
+      padding: 10,
+      cornerRadius: 8
+    };
+
+    const ontologyData = [
+      {
+        id: 'metallism',
+        name: 'Classical Metallism',
+        proponents: 'Carl Menger (1892); William Stanley Jevons (1875)',
+        primaryFunction: 'Medium of Exchange',
+        mechanism: 'Spontaneous, uncoordinated action by self-interested market agents overcoming the "double coincidence of wants" by selecting the commodity with highest saleableness (Absatzfähigkeit).',
+        valuation: 'Intrinsic commodity marketability reinforced by self-reinforcing expectations of general acceptability.',
+        limitation: 'Relies on a "conjectural history" of pure pre-monetary barter contradicted by historical and anthropological evidence of early credit systems.'
+      },
+      {
+        id: 'olg',
+        name: 'Overlapping Generations (OLG)',
+        proponents: 'Paul A. Samuelson (1958); Robert E. Lucas Jr. (1972); Kareken & Wallace (1980)',
+        primaryFunction: 'Store of Value & Intertemporal Exchange',
+        mechanism: 'Fiat money acts as a "social contrivance" enabling consumption-loan transfers across finitely lived cohorts when direct intergenerational contracts are impossible.',
+        valuation: 'Intergenerational bootstrap expectation that future young cohorts will accept intrinsically worthless fiat tokens in exchange for real goods.',
+        limitation: 'Abstracts entirely from intratemporal decentralized matching frictions and why dominated-rate money coexists with interest-bearing bonds.'
+      },
+      {
+        id: 'search',
+        name: 'Decentralized Search & Matching',
+        proponents: 'Nobuhiro Kiyotaki & Randall Wright (1989); Ricardo Lagos & Randall Wright (2005)',
+        primaryFunction: 'Medium of Exchange in Friction Markets',
+        mechanism: 'Decentralized pairwise meetings with specialization require an intermediate medium of exchange; Lagos-Wright introduces divisible money for quantitative policy calibration.',
+        valuation: 'Strategic coordination on "social custom" beliefs; welfare cost of 10% vs. 0% inflation quantified at 3%–5% of consumption.',
+        limitation: 'Treats belief in acceptability as an unexplained "social custom" and imposes institutional restrictions barring direct barter on coincidences.'
+      },
+      {
+        id: 'credit',
+        name: 'Credit & Clearinghouse Theory',
+        proponents: 'Alfred Mitchell-Innes (1913, 1914); Henry Dunning Macleod (1902)',
+        primaryFunction: 'Unit of Account (Measure of Credit & Debt)',
+        mechanism: 'Under the "primitive law of commerce," a sale exchanges a commodity for a credit; commerce operates as a clearinghouse cancelling bilateral credits and debts.',
+        valuation: 'Legal right of a debtor to compel a creditor to cancel obligations by tendering the creditor’s own acknowledgment of debt; coins/notes are mere "money things."',
+        limitation: 'Requires robust institutional clearinghouses and legal enforcement to maintain stability of the abstract unit of account.'
+      },
+      {
+        id: 'chartalism',
+        name: 'State / Chartalist Theory',
+        proponents: 'Georg Friedrich Knapp; Charles Goodhart (1998); Geoffrey Ingham (2004); L. Randall Wray (2004)',
+        primaryFunction: 'Unit of Account & Means of Final Settlement',
+        mechanism: 'The sovereign state establishes the unit of account, levies non-reciprocal tax obligations, and designates which instrument extinguishes public debt.',
+        valuation: 'Tax-driven redemption demand ("redeemed by taxation") and guaranteed acceptance at public treasury offices.',
+        limitation: 'The abstract monetary unit can lose accuracy as a measure of value with great rapidity under severe fiscal inflation.'
+      }
+    ];
+
+    let activeOntologyId = 'metallism';
+    function renderOntology() {
+      const tabsEl = document.getElementById('ontologyTabs');
+      const detailEl = document.getElementById('ontologyDetail');
+      tabsEl.innerHTML = ontologyData.map(item => `
+        <button data-ont="${item.id}" class="ont-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${item.id === activeOntologyId ? 'tab-btn-active' : 'border-stone-300 text-slate-700 hover:bg-stone-100'}">
+          ${item.name}
+        </button>
+      `).join('');
+
+      const active = ontologyData.find(d => d.id === activeOntologyId);
+      detailEl.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200">
+          <h4 class="font-bold text-slate-900 text-base">${active.name}</h4>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-[#1E3A5F]/10 text-[#1E3A5F]">Primary Function: ${active.primaryFunction}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+          <div>
+            <span class="font-bold text-slate-800 block mb-0.5">Seminal Proponents:</span>
+            <span class="text-slate-600">${active.proponents}</span>
+          </div>
+          <div>
+            <span class="font-bold text-slate-800 block mb-0.5">Source of Valuation:</span>
+            <span class="text-slate-600">${active.valuation}</span>
+          </div>
+          <div class="sm:col-span-2">
+            <span class="font-bold text-slate-800 block mb-0.5">Origin & Driving Mechanism:</span>
+            <span class="text-slate-700">${active.mechanism}</span>
+          </div>
+          <div class="sm:col-span-2 p-2.5 rounded-lg bg-amber-50/80 border border-amber-200/70">
+            <span class="font-bold text-amber-950">Core Analytical Limitation: </span>
+            <span class="text-amber-900">${active.limitation}</span>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.ont-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeOntologyId = btn.dataset.ont;
+          renderOntology();
+        });
+      });
+    }
+    renderOntology();
+
+    const bankTheories = {
+      credit: {
+        text: '<strong>Empirical Reality (Werner, 2014; Bank of England, 2014):</strong> Individual commercial banks create broad money <em>out of nothing</em>. Originating a $100M loan simultaneously creates a $100M Loan Asset and a $100M Demand Deposit Liability without transferring pre-existing reserves or deposits.'
+      },
+      multiplier: {
+        text: '<strong>Textbook Myth (Fractional Reserve Multiplier):</strong> Assumes an individual bank cannot create money and can only lend out a fraction of pre-existing central bank reserves, relying on a mechanical reserve-ratio multiplier that contradicts modern central bank interest-rate operating frameworks.'
+      },
+      intermediation: {
+        text: '<strong>DSGE Omission (Financial Intermediation Theory):</strong> Models banks purely as passive non-bank intermediaries that collect existing savings and lend them out, erasing the macroeconomic role of endogenous bank credit expansion.'
+      }
+    };
+
+    let activeBankTheory = 'credit';
+    let loanCount = 0;
+    function updateBankLab() {
+      document.getElementById('bankTheoryExplanation').innerHTML = bankTheories[activeBankTheory].text;
+      document.querySelectorAll('.bank-theory-btn').forEach(btn => {
+        if (btn.dataset.bankTheory === activeBankTheory) {
+          btn.classList.add('tab-btn-active');
+          btn.classList.remove('text-slate-700');
+        } else {
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('text-slate-700');
+        }
+      });
+
+      const added = loanCount * 100;
+      document.getElementById('simReserves').textContent = '$100M';
+      document.getElementById('simLoans').textContent = `$${400 + added}M`;
+      document.getElementById('simTotalAssets').textContent = `$${500 + added}M`;
+      document.getElementById('simDeposits').textContent = `$${450 + added}M`;
+      document.getElementById('simTotalLiab').textContent = `$${500 + added}M`;
+    }
+    document.querySelectorAll('.bank-theory-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeBankTheory = btn.dataset.bankTheory;
+        updateBankLab();
+      });
+    });
+    document.getElementById('issueLoanBtn').addEventListener('click', () => {
+      if (loanCount < 10) loanCount++;
+      updateBankLab();
+    });
+    document.getElementById('resetLoanBtn').addEventListener('click', () => {
+      loanCount = 0;
+      updateBankLab();
+    });
+    updateBankLab();
+
+    const macroSeries = [
+      { year: '2019', m2: 15351.5, m2YoY: 6.0, m2v: 1.44, cpiAvg: 1.8, cpiDec: 2.3, fedMid: 1.625, fedRange: '1.50%–1.75%', note: 'Pre-pandemic baseline; three −25 bps mid-cycle cuts in Aug–Oct 2019; steady 5%–7% M2 growth.' },
+      { year: '2020', m2: 19119.4, m2YoY: 24.54, m2v: 1.17, cpiAvg: 1.2, cpiDec: 1.4, fedMid: 0.125, fedRange: '0.00%–0.25%', note: 'Emergency −150 bps ZLB cuts (Mar 2020) & pandemic QE; M2 velocity plunges to record low of 1.126 in Q2 2020, muting immediate CPI.' },
+      { year: '2021', m2: 21488.2, m2YoY: 12.39, m2v: 1.16, cpiAvg: 4.7, cpiDec: 7.0, fedMid: 0.125, fedRange: '0.00%–0.25%', note: 'M2 YoY growth hits all-time record +26.8% in Feb 2021; Real M2 peaks at $25.8T (Sep 2021); Dec CPI surges to 7.0%.' },
+      { year: '2022', m2: 21272.8, m2YoY: -1.00, m2v: 1.25, cpiAvg: 8.0, cpiDec: 6.5, fedMid: 4.375, fedRange: '4.25%–4.50%', note: 'M2 peaks at $21.8T (+41% in 26 mos) in Apr 2022; CPI hits 9.1% peak in Jun 2022; Fed executes +425 bps hikes & starts QT.' },
+      { year: '2023', m2: 20753.6, m2YoY: -2.44, m2v: 1.37, cpiAvg: 4.1, cpiDec: 3.4, fedMid: 5.375, fedRange: '5.25%–5.50%', note: 'Historic 15-month M2 YoY contraction (trough −4.6% in Apr 2023); Fed reaches 5.25%–5.50% peak; M2V rebounds to 1.37.' },
+      { year: '2024', m2: 21462.0, m2YoY: 3.41, m2v: 1.40, cpiAvg: 2.9, cpiDec: 2.9, fedMid: 4.375, fedRange: '4.25%–4.50%', note: 'Deposit stabilization restores positive M2 growth; FOMC delivers −100 bps recalibration cuts across Sep, Nov, and Dec 2024.' },
+      { year: '2025', m2: 22328.8, m2YoY: 4.04, m2v: 1.413, cpiAvg: 2.6, cpiDec: 2.7, fedMid: 3.625, fedRange: '3.50%–3.75%', note: 'Continued policy normalization (−75 bps cuts in Sep–Dec 2025); CPI averages 2.6%; M2V reaches 1.413.' },
+      { year: '2026', m2: 23413.9, m2YoY: 5.71, m2v: 1.417, cpiAvg: 3.5, cpiDec: 3.7, fedMid: 3.875, fedRange: '3.75%–4.00%', note: 'Nominal M2 hits record $23,413.9B (Sep 2026; Real M2 $23.5T in Oct 2026 $, −9.1% below Sep 2021 peak); CPI re-accelerates to 3.7% YoY (4.2% May), prompting +25 bps hike on Sep 16, 2026.' }
+    ];
+
+    let activeMacroView = 'stock_velocity';
+    let selectedMacroYear = '2026';
+    let macroChartInstance = null;
+
+    function renderMacroChart() {
+      const ctx = document.getElementById('macroCycleChart').getContext('2d');
+      if (macroChartInstance) macroChartInstance.destroy();
+
+      const labels = macroSeries.map(d => d.year);
+      let datasets = [];
+      let y1Title = '';
+      let y2Title = '';
+
+      if (activeMacroView === 'stock_velocity') {
+        y1Title = 'Nominal M2 ($ Billions)';
+        y2Title = 'M2 Velocity Ratio';
+        datasets = [
+          {
+            type: 'bar',
+            label: 'Nominal M2 ($B)',
+            data: macroSeries.map(d => d.m2),
+            backgroundColor: 'rgba(30, 58, 95, 0.82)',
+            borderRadius: 6,
+            yAxisID: 'y'
+          },
+          {
+            type: 'line',
+            label: 'M2 Velocity (M2V)',
+            data: macroSeries.map(d => d.m2v),
+            borderColor: '#0F766E',
+            backgroundColor: '#0F766E',
+            borderWidth: 3,
+            pointRadius: 5,
+            tension: 0.25,
+            yAxisID: 'y1'
+          }
+        ];
+      } else if (activeMacroView === 'growth_cpi') {
+        y1Title = 'M2 YoY Growth (%)';
+        y2Title = 'CPI-U Inflation (%)';
+        datasets = [
+          {
+            type: 'bar',
+            label: 'M2 YoY Growth (%)',
+            data: macroSeries.map(d => d.m2YoY),
+            backgroundColor: macroSeries.map(d => d.m2YoY < 0 ? 'rgba(180, 83, 9, 0.82)' : 'rgba(30, 58, 95, 0.82)'),
+            borderRadius: 6,
+            yAxisID: 'y'
+          },
+          {
+            type: 'line',
+            label: 'CPI Annual Avg (%)',
+            data: macroSeries.map(d => d.cpiAvg),
+            borderColor: '#DC2626',
+            backgroundColor: '#DC2626',
+            borderWidth: 3,
+            pointRadius: 5,
+            tension: 0.25,
+            yAxisID: 'y1'
+          }
+        ];
+      } else {
+        y1Title = 'Fed Funds Target Midpoint (%)';
+        y2Title = 'Year-End CPI YoY (%)';
+        datasets = [
+          {
+            type: 'line',
+            label: 'Fed Funds Midpoint (%)',
+            data: macroSeries.map(d => d.fedMid),
+            borderColor: '#1E3A5F',
+            backgroundColor: 'rgba(30, 58, 95, 0.12)',
+            fill: true,
+            borderWidth: 3,
+            pointRadius: 5,
+            tension: 0.2,
+            yAxisID: 'y'
+          },
+          {
+            type: 'line',
+            label: 'Year-End CPI YoY (%)',
+            data: macroSeries.map(d => d.cpiDec),
+            borderColor: '#B45309',
+            backgroundColor: '#B45309',
+            borderWidth: 3,
+            borderDash: [5, 4],
+            pointRadius: 5,
+            tension: 0.2,
+            yAxisID: 'y1'
+          }
+        ];
+      }
+
+      macroChartInstance = new Chart(ctx, {
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            tooltip: commonTooltipOptions,
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: y1Title, font: { size: 11, weight: 'bold' }, color: '#1E3A5F' },
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 11 } }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              title: { display: true, text: y2Title, font: { size: 11, weight: 'bold' }, color: '#0F766E' },
+              grid: { drawOnChartArea: false },
+              ticks: { font: { size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderMacroYearInspector() {
+      const pillsEl = document.getElementById('macroYearPills');
+      pillsEl.innerHTML = macroSeries.map(d => `
+        <button data-yr="${d.year}" class="macro-yr-btn text-[11px] font-semibold px-2 py-1 rounded border transition cursor-pointer ${d.year === selectedMacroYear ? 'tab-btn-active' : 'border-stone-300 text-slate-700 hover:bg-stone-100'}">
+          ${d.year}
+        </button>
+      `).join('');
+
+      const item = macroSeries.find(d => d.year === selectedMacroYear);
+      document.getElementById('macroYearCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span class="font-bold text-slate-900 text-sm">${item.year} Macroeconomic Regime</span>
+          <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#1E3A5F]/10 text-[#1E3A5F]">Fed Target: ${item.fedRange}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2 text-[11px]">
+          <div class="p-2 rounded bg-white border border-stone-200">M2 Stock: <strong>$${item.m2.toLocaleString()}B</strong></div>
+          <div class="p-2 rounded bg-white border border-stone-200">M2 YoY: <strong>${item.m2YoY > 0 ? '+' : ''}${item.m2YoY}%</strong></div>
+          <div class="p-2 rounded bg-white border border-stone-200">Velocity: <strong>${item.m2v}</strong></div>
+          <div class="p-2 rounded bg-white border border-stone-200">CPI (Avg/End): <strong>${item.cpiAvg}% / ${item.cpiDec}%</strong></div>
+        </div>
+        <p class="text-slate-600 leading-relaxed">${item.note}</p>
+      `;
+
+      document.querySelectorAll('.macro-yr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedMacroYear = btn.dataset.yr;
+          renderMacroYearInspector();
+        });
+      });
+    }
+
+    document.querySelectorAll('.macro-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMacroView = btn.dataset.macroView;
+        document.querySelectorAll('.macro-view-btn').forEach(b => {
+          b.classList.toggle('tab-btn-active', b.dataset.macroView === activeMacroView);
+          b.classList.toggle('text-slate-700', b.dataset.macroView !== activeMacroView);
+        });
+        renderMacroChart();
+      });
+    });
+    renderMacroChart();
+    renderMacroYearInspector();
+
+    const cbCtx = document.getElementById('cbBalanceChart').getContext('2d');
+    new Chart(cbCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Federal Reserve', 'Bank of England', 'European Central Bank', 'Bank of Japan'].map(wrapLabel),
+        datasets: [
+          { label: 'Pre-Lehman (2008)', data: [8.1, 8.6, 15.7, 21.3], backgroundColor: '#94A3B8', borderRadius: 4 },
+          { label: 'QE Peak (2020–22)', data: [35.5, 49.0, 68.1, 127.1], backgroundColor: '#B45309', borderRadius: 4 },
+          { label: 'Latest (Q2 2026*)', data: [20.7, 28.7, 38.2, 92.8], backgroundColor: '#1E3A5F', borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            ...commonTooltipOptions,
+            callbacks: {
+              label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y}% of GDP`
+            }
+          },
+          legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: {
+            title: { display: true, text: '% of Nominal GDP', font: { size: 11, weight: 'bold' } },
+            grid: { color: '#F1F5F9' },
+            ticks: { font: { size: 11 } }
+          }
+        }
+      }
+    });
+
+    const cantillonChannels = [
+      {
+        title: '1. Portfolio Rebalancing Channel',
+        badge: 'Inequality-Widening',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        summary: 'Central bank Quantitative Easing directly bids up equities and long-duration financial assets held disproportionately by the top wealth decile.',
+        evidence: 'Bank of England (2012) estimated gains concentrated in the wealthiest 5%; Domanski, Scatigna, & Zabai (2016) across 6 advanced economies showed equity surges outweighed housing and low rates, driving net wealth inequality higher.'
+      },
+      {
+        title: '2. Savings Redistribution Channel',
+        badge: 'Inequality-Compressing',
+        badgeClass: 'bg-teal-100 text-teal-800',
+        summary: 'Lower interest rates and unexpected price-level increases erode the real burden of fixed-rate debt while reducing real returns on nominal deposits.',
+        evidence: 'Doepke & Schneider (2006) and Nakajima (2015) demonstrate a wealth transfer from upper-middle-wealth nominal savers/lenders toward younger, lower-middle-wealth leveraged borrowers.'
+      },
+      {
+        title: '3. Earnings Heterogeneity & U-Shape',
+        badge: 'U-Shaped Distributional Impact',
+        badgeClass: 'bg-amber-100 text-amber-900',
+        summary: 'Expansionary policy accelerates labor market recovery and wage growth for lower-income households, partially offsetting asset-price concentration.',
+        evidence: 'Casiraghi et al. (2018) and Coibion et al. document a U-shaped response: poorer indebted households gain via employment/debt relief and asset-rich households gain via equities, while middle-wealth savers lose.'
+      }
+    ];
+    document.getElementById('cantillonCards').innerHTML = cantillonChannels.map(c => `
+      <div class="p-4 rounded-xl bg-[#FAF8F5] border border-stone-200 flex flex-col justify-between space-y-2">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <h4 class="font-bold text-slate-900 text-sm">${c.title}</h4>
+          </div>
+          <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded ${c.badgeClass} mb-2">${c.badge}</span>
+          <p class="text-xs text-slate-700 leading-relaxed mb-2">${c.summary}</p>
+        </div>
+        <div class="pt-2 border-t border-stone-200 text-[11px] text-slate-600 leading-relaxed">
+          <strong>Empirical Finding:</strong> ${c.evidence}
+        </div>
+      </div>
+    `).join('');
+
+    let activeFxView = 'functional';
+    let hegemonyChartInstance = null;
+
+    function renderHegemonyChart() {
+      const ctx = document.getElementById('hegemonyChart').getContext('2d');
+      if (hegemonyChartInstance) hegemonyChartInstance.destroy();
+
+      if (activeFxView === 'functional') {
+        hegemonyChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Official FX Reserves (Q2 2026)',
+              'SWIFT Ex-Eurozone Payments (Aug 2026)',
+              'SWIFT Global Payments (Aug 2026)',
+              'Int’l Debt Securities (Q4 2024)',
+              'SWIFT Trade Finance (Aug 2026)',
+              'OTC FX Turnover Share (Apr 2025*)',
+              'Private Fiat Stablecoins (Aug 2026)'
+            ].map(wrapLabel),
+            datasets: [{
+              label: 'US Dollar Share (%)',
+              data: [56.70, 52.09, 59.87, 61.5, 80.68, 89.2, 99.5],
+              backgroundColor: [
+                '#B45309',
+                '#1E3A5F',
+                '#1E3A5F',
+                '#1E3A5F',
+                '#0F766E',
+                '#0F766E',
+                '#0F766E'
+              ],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: {
+                ...commonTooltipOptions,
+                callbacks: {
+                  label: ctx => `USD Share: ${ctx.parsed.x}%`
+                }
+              },
+              legend: { display: false }
+            },
+            scales: {
+              x: {
+                max: 105,
+                title: { display: true, text: 'US Dollar Share (%) — *OTC FX out of 200% two-sided sum', font: { size: 11, weight: 'bold' } },
+                grid: { color: '#F1F5F9' },
+                ticks: { font: { size: 11 } }
+              },
+              y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+            }
+          }
+        });
+      } else {
+        hegemonyChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['1995', '2000', '2010', '2016', '2020', '2022', '2024', '2025', 'Q2 2026'],
+            datasets: [
+              { label: 'US Dollar (USD)', data: [61.9, 71.1, 61.8, 65.3, 59.0, 58.4, 57.8, 56.8, 56.70], borderColor: '#1E3A5F', backgroundColor: '#1E3A5F', borderWidth: 3, tension: 0.2, pointRadius: 4 },
+              { label: 'Euro (EUR)', data: [28.4, 18.3, 26.0, 19.1, 21.2, 20.5, 19.8, 20.2, 20.60], borderColor: '#0F766E', backgroundColor: '#0F766E', borderWidth: 2.5, tension: 0.2, pointRadius: 4 },
+              { label: 'Japanese Yen (JPY)', data: [7.1, 6.1, 3.7, 3.9, 6.0, 5.5, 5.8, 5.8, 4.96], borderColor: '#B45309', backgroundColor: '#B45309', borderWidth: 2, tension: 0.2, pointRadius: 3 },
+              { label: 'Pound Sterling (GBP)', data: [2.2, 2.8, 3.9, 4.3, 4.7, 4.9, 4.7, 4.4, 4.57], borderColor: '#64748B', backgroundColor: '#64748B', borderWidth: 2, tension: 0.2, pointRadius: 3 },
+              { label: 'Chinese Renminbi (CNY)', data: [null, null, null, null, null, 2.69, null, 1.95, 2.11], borderColor: '#DC2626', backgroundColor: '#DC2626', borderWidth: 2, borderDash: [4, 4], tension: 0.2, pointRadius: 4, spanGaps: true }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              tooltip: commonTooltipOptions,
+              legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: {
+                title: { display: true, text: 'Allocated FX Reserves (%)', font: { size: 11, weight: 'bold' } },
+                grid: { color: '#F1F5F9' },
+                ticks: { font: { size: 11 } }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    document.querySelectorAll('.fx-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFxView = btn.dataset.fxView;
+        document.querySelectorAll('.fx-view-btn').forEach(b => {
+          b.classList.toggle('tab-btn-active', b.dataset.fxView === activeFxView);
+          b.classList.toggle('text-slate-700', b.dataset.fxView !== activeFxView);
+        });
+        renderHegemonyChart();
+      });
+    });
+    renderHegemonyChart();
+
+    const usdShockSlider = document.getElementById('usdShockSlider');
+    function updateDcpSimulator() {
+      const shock = parseFloat(usdShockSlider.value);
+      document.getElementById('usdShockVal').textContent = `+${shock.toFixed(1)}%`;
+      const tradeDrop = (shock * 0.6).toFixed(2);
+      const passThrough = (shock * 0.78).toFixed(2);
+      document.getElementById('dcpTradeDrop').textContent = `−${tradeDrop}%`;
+      document.getElementById('dcpPassThrough').textContent = `+${passThrough}%`;
+    }
+    usdShockSlider.addEventListener('input', updateDcpSimulator);
+    updateDcpSimulator();
+
+    const bisArchitectures = [
+      {
+        id: 'unified',
+        name: 'Tokenized Unified Ledger (Project Agora)',
+        singleness: 'PASS (Anchored at par in central bank reserves)',
+        elasticity: 'PASS (Preserves two-tier commercial bank credit creation)',
+        integrity: 'PASS (Full KYC/AML regulatory perimeter)',
+        scale: 'Live technical trials in 2026 across 7 central banks (NY Fed, BoE, BdF, BoJ, BoK, BoM, SNB) + private banks.',
+        verdict: 'Recommended by BIS (2025, 2026) as the blueprint for the next-generation monetary system, combining smart-contract atomic settlement with sovereign par singleness.'
+      },
+      {
+        id: 'fps',
+        name: 'Sovereign Fast Payment Systems (UPI & Pix)',
+        singleness: 'PASS (Settles commercial bank deposits 1:1 instantly)',
+        elasticity: 'PASS (Operates directly over elastic bank deposit money)',
+        integrity: 'PASS (Bank-intermediated compliance + Digital ID)',
+        scale: 'Operating in >100 countries; India UPI hit 228.3B txns ($3.4T) in 2025 and Brazil Pix hit 79.7B txns ($6.3T).',
+        verdict: 'Demonstrates massive real-economy retail and B2B velocity without disintermediating commercial banks or fragmenting the unit of account.'
+      },
+      {
+        id: 'cbdc',
+        name: 'Retail & Wholesale CBDCs (e-CNY, mBridge)',
+        singleness: 'PASS (Direct sovereign central bank liability)',
+        elasticity: 'CONSTRAINED (Requires holding caps £10k–£20k to prevent bank runs)',
+        integrity: 'PASS (Programmable compliance; privacy thresholds debated)',
+        scale: '134–146 countries exploring; China e-CNY reached 16.7T CNY (~$2.3T) across >3.4B txns; wholesale mBridge reached $55.49B; US retail CBDC barred (Jan 2025).',
+        verdict: 'Wholesale cross-border CBDCs show strong momentum, while retail CBDC adoption remains modest outside China due to existing digital payment alternatives.'
+      },
+      {
+        id: 'stablecoins',
+        name: 'Regulated Fiat Stablecoins (USDT, USDC)',
+        singleness: 'FAILS CORE TEST (Secondary market deviations, e.g., sUSD $0.75, EURS $1.21 in 2026)',
+        elasticity: 'FAILS (Rigid 1:1 pre-funded cash-in-advance constraint)',
+        integrity: 'PARTIAL (Regulated issuers compliant, but unhosted bearer transfers pose AML risks)',
+        scale: '$308.0B cap (Aug 2026; peak $322.4B May 2026), 99.5% USD; ~$350–$550B real-economy payments vs. $46T raw volume.',
+        verdict: 'Statutorily bounded under US GENIUS Act (2025) and EU MiCA (2026) as non-interest-bearing payment tokens—useful for crypto liquidity and cross-border B2B rails, but unsuitable as core money.'
+      }
+    ];
+
+    let activeBisArch = 'unified';
+    function renderBisArchitectures() {
+      const tabsEl = document.getElementById('bisArchTabs');
+      tabsEl.innerHTML = bisArchitectures.map(a => `
+        <button data-arch="${a.id}" class="bis-arch-btn text-xs font-semibold px-3 py-1.5 rounded-lg border transition cursor-pointer ${a.id === activeBisArch ? 'tab-btn-active' : 'border-stone-300 text-slate-700 hover:bg-stone-100'}">
+          ${a.name}
+        </button>
+      `).join('');
+
+      const item = bisArchitectures.find(a => a.id === activeBisArch);
+      document.getElementById('bisArchPanel').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3 text-xs">
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <span class="font-bold text-slate-500 uppercase block text-[10px]">Test 1: Singleness (1:1 Par)</span>
+            <span class="font-semibold text-slate-900 mt-1 block">${item.singleness}</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <span class="font-bold text-slate-500 uppercase block text-[10px]">Test 2: Credit Elasticity</span>
+            <span class="font-semibold text-slate-900 mt-1 block">${item.elasticity}</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-stone-200">
+            <span class="font-bold text-slate-500 uppercase block text-[10px]">Test 3: System Integrity</span>
+            <span class="font-semibold text-slate-900 mt-1 block">${item.integrity}</span>
+          </div>
+        </div>
+        <div class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <p><strong>2025–2026 Empirical Scale:</strong> ${item.scale}</p>
+          <p class="p-2.5 rounded-lg bg-[#1E3A5F]/5 border border-[#1E3A5F]/15 text-slate-800"><strong>Institutional Assessment:</strong> ${item.verdict}</p>
+        </div>
+      `;
+
+      document.querySelectorAll('.bis-arch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBisArch = btn.dataset.arch;
+          renderBisArchitectures();
+        });
+      });
+    }
+    renderBisArchitectures();
+
+    let activeDigView = 'stablecoins';
+    let digitalChartInstance = null;
+
+    function renderDigitalScaleChart() {
+      const ctx = document.getElementById('digitalScaleChart').getContext('2d');
+      if (digitalChartInstance) digitalChartInstance.destroy();
+      const contextEl = document.getElementById('digitalChartContext');
+
+      if (activeDigView === 'stablecoins') {
+        digitalChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Raw On-Chain Volume (2025)',
+              'Bot-Filtered Settlement (a16z)',
+              'Stablecoin Market Cap (Aug 2026)',
+              'Real-Economy Payments (BCG/BIS)',
+              'CHIPS Single-Day Clearing'
+            ].map(wrapLabel),
+            datasets: [{
+              label: 'USD ($ Trillions)',
+              data: [46.0, 9.0, 0.308, 0.45, 2.2],
+              backgroundColor: ['#94A3B8', '#1E3A5F', '#B45309', '#0F766E', '#334155'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              tooltip: { ...commonTooltipOptions, callbacks: { label: c => `$${c.parsed.y} Trillion` } },
+              legend: { display: false }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+              y: { title: { display: true, text: 'USD ($ Trillions)', font: { size: 11, weight: 'bold' } }, grid: { color: '#F1F5F9' } }
+            }
+          }
+        });
+        contextEl.innerHTML = '<strong>The Bot-Volume Illusion:</strong> BCG × Allium and BIS (2026) find that ~93% of raw stablecoin transfers ($28T–$62T) reflect automated MEV bots and wash trading; genuine goods/services payments total <strong>$350B–$550B/yr</strong> (<1% of global payments, vs. $2.2T cleared <em>daily</em> on CHIPS).';
+      } else if (activeDigView === 'fps') {
+        digitalChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['India UPI (2025)', 'Brazil Pix (2025)'],
+            datasets: [
+              { label: 'Annual Transactions (Billions)', data: [228.3, 79.7], backgroundColor: '#1E3A5F', borderRadius: 6, yAxisID: 'y' },
+              { label: 'Annual Value ($ Trillions USD)', data: [3.4, 6.3], backgroundColor: '#0F766E', borderRadius: 6, yAxisID: 'y1' }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { tooltip: commonTooltipOptions, legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { position: 'left', title: { display: true, text: 'Transactions (Billions)', font: { size: 11, weight: 'bold' }, color: '#1E3A5F' }, grid: { color: '#F1F5F9' } },
+              y1: { position: 'right', title: { display: true, text: 'Value ($ Trillions USD)', font: { size: 11, weight: 'bold' }, color: '#0F766E' }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+        contextEl.innerHTML = '<strong>High-Frequency Retail vs. B2B Value:</strong> India’s UPI leads globally in transaction frequency (<strong>228.3B txns</strong>, +33% YoY, small-ticket retail), whereas Brazil’s Pix leads in dollar value (<strong>$6.3T</strong>, +34% YoY) driven by corporate B2B transfers (52% of Pix settlement value).';
+      } else {
+        digitalChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: ['2011', '2021', '2024 (Findex 2025)'],
+            datasets: [
+              { label: 'Global Adult Account Ownership (%)', data: [51, 74, 79], backgroundColor: '#1E3A5F', borderRadius: 6 },
+              { label: 'LMIE Adult Account Ownership (%)', data: [42, 71, 75], backgroundColor: '#0F766E', borderRadius: 6 },
+              { label: 'Developing Econ. Formal Saving (%)', data: [18, 24, 40], backgroundColor: '#B45309', borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { tooltip: { ...commonTooltipOptions, callbacks: { label: c => `${c.dataset.label}: ${c.parsed.y}%` } }, legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8, font: { size: 11 } } } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { max: 100, title: { display: true, text: 'Share of Adults Age 15+ (%)', font: { size: 11, weight: 'bold' } }, grid: { color: '#F1F5F9' } }
+            }
+          }
+        });
+        contextEl.innerHTML = '<strong>Global Findex Database 2025:</strong> Worldwide account ownership reached <strong>79%</strong> in 2024, while formal saving in developing economies surged +16 percentage points since 2021 to <strong>40%</strong> (Sub-Saharan Africa rose +12 pp to 35%), propelled by mobile money and digital connectivity.';
+      }
+    }
+
+    document.querySelectorAll('.dig-view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDigView = btn.dataset.digView;
+        document.querySelectorAll('.dig-view-btn').forEach(b => {
+          b.classList.toggle('tab-btn-active', b.dataset.digView === activeDigView);
+          b.classList.toggle('text-slate-700', b.dataset.digView !== activeDigView);
+        });
+        renderDigitalScaleChart();
+      });
+    });
+    renderDigitalScaleChart();
+
+    const hedonicScenarios = [
+      { id: 'mult_gains', label: '1. Multiple Gains (+x, +y)', signX: 1, signY: 1, example: 'Receiving a $30,000 salary + $5,000 bonus separately ("don’t wrap all Christmas presents in one box").' },
+      { id: 'mult_losses', label: '2. Multiple Losses (−x, −y)', signX: -1, signY: -1, example: 'Consolidating multiple taxes or fees into a single credit card bill rather than paying separate bills.' },
+      { id: 'mixed_gain', label: '3. Mixed Gain (+x, −y; x > y)', signX: 1, signY: -1, example: 'Withholding payroll taxes automatically from a larger paycheck so the smaller loss cancels against the gain.' },
+      { id: 'mixed_loss', label: '4. Mixed Loss (+x, −y; x < y)', signX: 1, signY: -1, example: 'The "Silver Lining" principle: receiving a small $40 rebate alongside a major $6,000 repair bill.' }
+    ];
+
+    let activeHedonicId = 'mult_gains';
+    function prospectValue(z) {
+      if (z >= 0) return Math.pow(z, 0.88);
+      return -2.25 * Math.pow(Math.abs(z), 0.88);
+    }
+
+    function renderHedonicLab() {
+      const btnsEl = document.getElementById('hedonicScenarioBtns');
+      btnsEl.innerHTML = hedonicScenarios.map(s => `
+        <button data-hed="${s.id}" class="hed-btn text-left text-xs font-semibold px-3 py-2 rounded-lg border transition cursor-pointer ${s.id === activeHedonicId ? 'tab-btn-active' : 'border-stone-300 text-slate-700 hover:bg-stone-100'}">
+          ${s.label}
+        </button>
+      `).join('');
+
+      const sc = hedonicScenarios.find(s => s.id === activeHedonicId);
+      const rawX = parseFloat(document.getElementById('hedonicXSlider').value);
+      const rawY = parseFloat(document.getElementById('hedonicYSlider').value);
+
+      const x = sc.signX * rawX;
+      const y = sc.signY * rawY;
+
+      document.getElementById('hedonicXDisplay').textContent = `${x >= 0 ? '+' : '−'}$${Math.abs(x).toLocaleString()}`;
+      document.getElementById('hedonicYDisplay').textContent = `${y >= 0 ? '+' : '−'}$${Math.abs(y).toLocaleString()}`;
+
+      const vSeg = prospectValue(x) + prospectValue(y);
+      const vInt = prospectValue(x + y);
+      const preferSegregate = vSeg > vInt;
+
+      const box = document.getElementById('hedonicResultBox');
+      box.className = `p-4 rounded-xl border text-xs space-y-2 ${preferSegregate ? 'bg-teal-50/70 border-teal-200' : 'bg-amber-50/70 border-amber-200'}`;
+      box.innerHTML = `
+        <div class="flex items-center justify-between font-bold text-slate-900">
+          <span>Optimal Mental Coding: ${preferSegregate ? 'SEGREGATE v(x) + v(y)' : 'INTEGRATE v(x + y)'}</span>
+          <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white border border-stone-200">Seg: ${vSeg.toFixed(1)} vs. Int: ${vInt.toFixed(1)}</span>
+        </div>
+        <p class="text-slate-700 leading-relaxed"><strong>Behavioral Example:</strong> ${sc.example}</p>
+      `;
+
+      document.querySelectorAll('.hed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeHedonicId = btn.dataset.hed;
+          if (activeHedonicId === 'mixed_gain') {
+            document.getElementById('hedonicXSlider').value = 6000;
+            document.getElementById('hedonicYSlider').value = 1200;
+          } else if (activeHedonicId === 'mixed_loss') {
+            document.getElementById('hedonicXSlider').value = 400;
+            document.getElementById('hedonicYSlider').value = 6000;
+          }
+          renderHedonicLab();
+        });
+      });
+    }
+    document.getElementById('hedonicXSlider').addEventListener('input', renderHedonicLab);
+    document.getElementById('hedonicYSlider').addEventListener('input', renderHedonicLab);
+    renderHedonicLab();
+
+    const illusionExperiments = {
+      raise: `
+        <p><strong>Barbara's Raise (Shafir, Diamond, & Tversky, 1997):</strong></p>
+        <p>• <strong>Frame A (0% Inflation):</strong> Receives a <strong>2% nominal raise</strong> → Real gain = <strong>+2.0%</strong> (Judged fairer economically, yet less emotionally satisfying).</p>
+        <p>• <strong>Frame B (4% Inflation):</strong> Receives a <strong>5% nominal raise</strong> (+$1,500) → Real gain = <strong>+1.0%</strong>, yet a majority of respondents report greater happiness due to the larger nominal anchor.</p>
+      `,
+      house: `
+        <p><strong>The House Sale Ranking (Shafir, Diamond, & Tversky, 1997):</strong></p>
+        <p>• <strong>Carl (25% Inflation):</strong> Bought for $200,000, sold for $246,000 (<strong>+23% nominal gain</strong>, but <strong>−1.6% real purchasing power loss</strong>).</p>
+        <p>• <strong>Adam (25% Deflation):</strong> Bought for $200,000, sold for $154,000 (<strong>−23% nominal loss</strong>, but <strong>+2.7% real gain</strong>). Respondents overwhelmingly rank Carl as making the best deal due to nominal anchoring.</p>
+      `
+    };
+    let activeIllusion = 'raise';
+    function renderIllusion() {
+      document.getElementById('illusionContent').innerHTML = illusionExperiments[activeIllusion];
+      document.querySelectorAll('.illusion-btn').forEach(btn => {
+        btn.classList.toggle('tab-btn-active', btn.dataset.illusion === activeIllusion);
+        btn.classList.toggle('text-slate-700', btn.dataset.illusion !== activeIllusion);
+      });
+    }
+    document.querySelectorAll('.illusion-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeIllusion = btn.dataset.illusion;
+        renderIllusion();
+      });
+    });
+    renderIllusion();
+
+    const neuroCtx = document.getElementById('neuroChart').getContext('2d');
+    new Chart(neuroCtx, {
+      type: 'bar',
+      data: {
+        labels: ['$0.00 Cue', '$0.20 Cue', '$1.00 Cue', '$5.00 Cue (Peak Happiness)'],
+        datasets: [{
+          label: 'Nucleus Accumbens (NAcc) Anticipatory Activation Index',
+          data: [0.02, 0.14, 0.31, 0.56],
+          backgroundColor: ['#94A3B8', '#64748B', '#0F766E', '#1E3A5F'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            ...commonTooltipOptions,
+            callbacks: {
+              label: c => `Relative BOLD Signal: +${c.parsed.y}% (Selective NAcc recruitment)`
+            }
+          },
+          legend: { display: false }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+          y: {
+            title: { display: true, text: 'NAcc Signal (%)', font: { size: 10, weight: 'bold' } },
+            grid: { color: '#F1F5F9' },
+            ticks: { font: { size: 10 } }
+          }
+        }
+      }
+    });
+
+    const sections = ['ontology', 'macro', 'hegemony', 'digital', 'behavioral'];
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = 'ontology';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 140) {
+          current = id;
+        }
+      });
+      navLinks.forEach(link => {
+        if (link.dataset.nav === current) {
+          link.classList.add('nav-pill-active');
+          link.classList.remove('text-slate-700');
+        } else {
+          link.classList.remove('nav-pill-active');
+          link.classList.add('text-slate-700');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
