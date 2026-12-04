@@ -112,13 +112,6 @@ open index.html
 
 ```
 
-### Deploy to GitHub Pages
-
-1. Push this repository to GitHub.
-2. Go to **Settings** → **Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, choose `main` (root `/`), and click **Save**.
-4. Your interactive research explorer will be live at `https://<your-username>.github.io/money-interdisciplinary-research/`.
-
 ---
 
 ## 6. Synthesis and Conclusions
