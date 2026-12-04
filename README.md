@@ -180,7 +180,7 @@ All empirical series analyzed in the manuscript and rendered in `index.html` are
 ## 10. License
 
 * **Research Paper & Figures:** Licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-* **Interactive Web Application Code (`index.html`):** Licensed under the [MIT License](https://opensource.org/licenses/MIT).
+* **Interactive Web Application Code (`index.html`):** Licensed under the [MIT License](https://github.com/Samuelson777/money-interdisciplinary-research-2026/blob/main/LICENSE).
 
 ```
 
